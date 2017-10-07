@@ -1,6 +1,6 @@
 So you want to add a cool new command? Great! Here's some stuff you'll need to know.
 
-### Deku's Command Standard
+### Deku's Command Standard (DCS)
 All of Deku's commands should look the same. This means:
 * Command files should have an exported method called `run`, that takes `message, lang and databases` respectively as arguments.
 * Everything should be inside embeds
