@@ -1,4 +1,3 @@
-# How to create a new command
 So you want to add a cool new command? Great! Here's some stuff you'll need to know.
 
 ### Deku's Command Standard
