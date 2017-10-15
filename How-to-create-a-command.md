@@ -18,20 +18,23 @@ module.exports = class Ping extends Command {
 
   constructor(client) {
     super(client);
-    this.name    = "ping";
-    this.aliases = ["pang", "peng", "pong", "pung"];
+
+    this.name    = "ping";                           // Command name
+    this.aliases = ["pang", "peng", "pong", "pung"]; // Command aliases
   }
 
-  run(message, args, commandLang, databases, lang) {
-    var embed = this.client.getDekuEmbed(message).setDescription(':ping_pong: `...`');
+  run(message, args, commandLang, databases, lang) { // Run method
+    const embed = this.client.getDekuEmbed(message); // Create a Deku Embed
+    embed.setDescription(':ping_pong: `...`');
     message.channel.send({embed}).then((newMessage) => {
         embed.setDescription(`:ping_pong: \`${(newMessage.createdAt - message.createdAt)}ms\``)
         newMessage.edit({embed});
     });
   }
 
-  canRun(message, args) {
-    return message.guild ? true : false; // The command will be ignored if it's not executed in a guild.
+  canRun(message, args) {                            // canRun method (only takes message and args as arguments),
+                                                     // if the command has no restrictions, you can omit this method.
+    return message.guild ? true : false;             // The command will be ignored if it's not executed in a guild.
   }
 
 }
